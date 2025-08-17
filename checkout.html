@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تأكيد الطلب - شركة المصطفى</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #111;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .logo {
+      display: block;
+      margin: 10px auto;
+      max-width: 220px;
+      border-radius: 20px;
+      animation: bounceIn 1s ease-out, pulse 2s 2s ease-in-out infinite;
+      transform-origin: center;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .logo:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    h1 {
+      color: yellow;
+      text-align: center;
+    }
+    .order-summary {
+      background-color: #222;
+      border: 1px solid yellow;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #444;
+    }
+    .customer-form {
+      background-color: #222;
+      border: 1px solid yellow;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: yellow;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      background-color: #333;
+      color: white;
+    }
+    .submit-btn {
+      background-color: yellow;
+      color: black;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 20px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .back-btn {
+      background-color: #444;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .back-btn1 {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #0d47a1;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background 0.3s ease;
+    }
+
+    .back-btn1:hover {
+      background-color: #1565c0;
+    }
+  </style>
+    <style>
+    input,
+textarea,
+select {
+  font-size: 16px; /* يمنع الزوم على الموبايل */
+}
+
+  </style>
+</head>
+<body>
+  
+  <header>
+    <img src="img/zz.jpg" alt="شعار الشركة" class="logo" />
+    <p style="text-align:center;">شركة المصطفى لتصنيع اللحوم وبيع جميع منتجات الشركات</p>
+  </header>
+ <a href="cart.html" class="back-btn1">← رجوع</a>
+  <div class="container">
+    <h1>تأكيد الطلب</h1>
+
+    <div class="order-summary">
+      <h2>ملخص الطلب</h2>
+      <div id="order-items"><!-- يتم ملؤه تلقائيًا --></div>
+      <div style="text-align: right; margin-top: 15px; font-weight: bold;">
+        الإجمالي: <span id="order-total">0</span> جنيهاً
+      </div>
+    </div>
+
+    <div class="customer-form">
+      <h2>معلومات العميل</h2>
+      <form id="customer-info-form">
+        <div class="form-group">
+          <label for="name">الاسم بالكامل*</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">رقم الهاتف*</label>
+          <input type="tel" id="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="address">العنوان (اختياري)</label>
+          <textarea id="address" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="notes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="notes" rows="3"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">تأكيد الطلب</button>
+        <button type="button" class="back-btn" onclick="window.location.href='cart.html'">العودة إلى السلة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script>
+    // إعداد Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyBKtxMNJ3n_YIsy671sbhlk8Qm1yt5uSB4",
+      authDomain: "mostafa-products.firebaseapp.com",
+      projectId: "mostafa-products",
+      storageBucket: "mostafa-products.firebasestorage.app",
+      messagingSenderId: "841270845665",
+      appId: "1:841270845665:web:f2f857112688b8b8be57a0"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // عرض محتويات الطلب
+    function displayOrderSummary() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const container = document.getElementById('order-items');
+      let total = 0;
+      container.innerHTML = '';
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p>لا توجد عناصر في الطلب</p>';
+        document.getElementById('order-total').textContent = '0';
+        return;
+      }
+
+      cart.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'order-item';
+        itemDiv.innerHTML = `
+          <span>${item.name} (${item.quantity} × ${item.price} ج)</span>
+          <span>${(item.quantity * item.price).toFixed(2)} ج</span>
+        `;
+        container.appendChild(itemDiv);
+        total += item.quantity * item.price;
+      });
+
+      document.getElementById('order-total').textContent = total.toFixed(2);
+    }
+
+    // ملء بيانات المستخدم إذا كان مسجلاً دخول
+    function fillUserData() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (user) {
+        document.getElementById('name').value = user.name || '';
+        document.getElementById('phone').value = user.phone || '';
+        document.getElementById('address').value = user.address || '';
+      }
+    }
+
+    // إرسال الطلب إلى Firebase
+ function submitOrder(event) {
+  event.preventDefault();
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  if (cart.length === 0) {
+    alert('سلة التسوق فارغة!');
+    return;
+  }
+
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const notes = document.getElementById('notes').value.trim();
+
+  if (!name || !phone) {
+    alert('الرجاء إدخال الاسم ورقم الهاتف');
+    return;
+  }
+
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const user = JSON.parse(localStorage.getItem('user'));
+
+  // البحث عن طلب سابق لنفس الهاتف ولم يتم معالجته بعد
+  db.collection('orders')
+    .where('customerPhone', '==', phone)
+    .where('status', 'in', ['جديد', 'قيد المعالجة'])
+    .get()
+    .then(querySnapshot => {
+      if (querySnapshot.empty) {
+        // لا يوجد طلبات سابقة، إنشاء طلب جديد
+        createNewOrder(name, phone, address, notes, cart, total, user);
+      } else {
+        // يوجد طلب سابق، دمج الطلبات
+        mergeOrders(querySnapshot, name, phone, address, notes, cart, total, user);
+      }
+    })
+    .catch(error => {
+      console.error('Error checking for existing orders:', error);
+      // في حالة الخطأ، ننشئ طلباً جديداً
+      createNewOrder(name, phone, address, notes, cart, total, user);
+    });
+}
+
+function createNewOrder(name, phone, address, notes, cart, total, user) {
+  const order = {
+    customerName: name,
+    customerPhone: phone,
+    customerAddress: address || 'غير محدد',
+    notes: notes || 'لا توجد ملاحظات',
+    items: cart,
+    total: total,
+    status: 'جديد',
+    timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+    userId: user?.id || null
+  };
+
+  db.collection('orders').add(order)
+    .then(docRef => {
+      alert(`تم تأكيد الطلب بنجاح! رقم الطلب: ${docRef.id}`);
+      localStorage.removeItem('cart');
+      window.location.href = 'order-confirmation.html?id=' + docRef.id;
+    })
+    .catch(error => {
+      console.error('Error adding order:', error);
+      alert('حدث خطأ أثناء حفظ الطلب، يرجى المحاولة مرة أخرى');
+    });
+}
+
+function mergeOrders(querySnapshot, name, phone, address, notes, newCart, newTotal, user) {
+  // نأخذ أول طلب غير مكتمل (يجب أن يكون واحد فقط في الوضع الطبيعي)
+  const existingOrder = querySnapshot.docs[0];
+  const existingData = existingOrder.data();
+  
+  // دمج العناصر
+  const mergedItems = [...existingData.items];
+  
+  newCart.forEach(newItem => {
+    const existingItemIndex = mergedItems.findIndex(item => item.id === newItem.id);
+    if (existingItemIndex >= 0) {
+      // إذا كان المنتج موجوداً بالفعل، نزيد الكمية
+      mergedItems[existingItemIndex].quantity += newItem.quantity;
+    } else {
+      // إذا كان منتجاً جديداً، نضيفه
+      mergedItems.push(newItem);
+    }
+  });
+  
+  // حساب الإجمالي الجديد
+  const mergedTotal = existingData.total + newTotal;
+  
+  // تحديث الطلب الحالي
+  existingOrder.ref.update({
+    items: mergedItems,
+    total: mergedTotal,
+    customerName: name, // تحديث الاسم إذا تغير
+    customerAddress: address || existingData.customerAddress,
+    notes: notes || existingData.notes,
+    timestamp: firebase.firestore.FieldValue.serverTimestamp() // تحديث الوقت
+  })
+  .then(() => {
+    alert(`تم تحديث طلبك السابق (رقم ${existingOrder.id}) بإضافة المنتجات الجديدة`);
+    localStorage.removeItem('cart');
+    window.location.href = 'order-confirmation.html?id=' + existingOrder.id;
+  })
+  .catch(error => {
+    console.error('Error updating order:', error);
+    alert('حدث خطأ أثناء تحديث الطلب، يرجى المحاولة مرة أخرى');
+  });
+}
+    // تهيئة الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+      displayOrderSummary();
+      fillUserData();
+      document.getElementById('customer-info-form').addEventListener('submit', submitOrder);
+    });
+  </script>
+</body>
+</html>
